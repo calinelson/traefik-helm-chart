@@ -1164,3 +1164,24 @@ tests:
       - notContains:
           path: spec.template.spec.containers[0].args
           content: "--accesslog.otlp.grpc.tls"
+  - it: should be possible to drop query parameters from the access logs
+    set:
+      logs:
+        access:
+          enabled: true
+          fields:
+            queryParameters:
+              defaultmode: drop
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].args
+          content: "--accesslog.fields.queryParameters.defaultmode=drop"
+  - it: by default query parameters should be kept in the access lgos
+    set:
+      logs:
+        access:
+          enabled: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].args
+          content: "--accesslog.fields.queryParameters.defaultmode=keep"

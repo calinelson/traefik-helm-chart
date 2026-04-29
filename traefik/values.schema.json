@@ -1240,6 +1240,20 @@
                                             "type": "object"
                                         }
                                     }
+                                },
+                                "queryParameters": {
+                                    "type": "object",
+                                    "properties": {
+                                        "defaultmode": {
+                                            "description": "[Keep or drop query parameters from the request path field](https://doc.traefik.io/traefik/observe/logs-and-access-logs/#log-fields-customization)",
+                                            "default": "keep",
+                                            "type": "string",
+                                            "enum": [
+                                                "keep",
+                                                "drop"
+                                            ]
+                                        }
+                                    }
                                 }
                             }
                         },

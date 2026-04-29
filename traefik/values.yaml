@@ -570,6 +570,9 @@ logs:
         # -- [Limit logged fields or headers](https://doc.traefik.io/traefik/observe/logs-and-access-logs/#log-fields-customization)
         defaultmode: drop  # @schema enum:[keep, drop, redact]; default: drop
         names: {}
+      queryParameters:
+        # -- [Keep or drop query parameters from the request path field](https://doc.traefik.io/traefik/observe/logs-and-access-logs/#log-fields-customization)
+        defaultmode: keep # @schema enum:[keep, drop]; default: keep
     otlp:
       # -- Set to true in order to enable OpenTelemetry on access logs. Note that experimental.otlpLogs needs to be enabled.
       enabled: false

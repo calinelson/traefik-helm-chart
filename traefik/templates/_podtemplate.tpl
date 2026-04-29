@@ -785,6 +785,7 @@
               {{- range $fieldname, $fieldaction := .access.fields.headers.names }}
           - "--accesslog.fields.headers.names.{{ $fieldname }}={{ $fieldaction }}"
               {{- end }}
+          - "--accesslog.fields.queryParameters.defaultmode={{ .access.fields.queryParameters.defaultmode }}"
               {{- with .access.otlp }}
                 {{- include "traefik.oltpCommonParams" (dict "path" "accesslog.otlp" "oltp" .) | nindent 8 }}
               {{- end }}
